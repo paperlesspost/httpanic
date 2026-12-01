@@ -118,6 +118,10 @@ client.WithHTTPClient(&http.Client{Timeout: 5 * time.Second})
 
 A `Client` is not safe for concurrent use. Create one per test or goroutine.
 
+httpanic is a test helper, not a production client. It panics, it defaults
+to `http://`, it sends the Authorization header to whatever URL you give it,
+and its panic messages include request and response bodies.
+
 ## License
 
 [MIT](LICENSE)

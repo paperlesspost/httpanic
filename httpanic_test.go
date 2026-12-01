@@ -140,6 +140,12 @@ func TestWithHeader(t *testing.T) {
 		WithHeader(http.Header{"X-Test": []string{"test"}})
 	assertEqual(t, "test", client.headers.Get("X-Test"))
 	assertEqual(t, "Bearer tok", client.headers.Get("Authorization"))
+
+	// non-canonical keys are canonicalized so Get/Del still find them
+	client = New().WithHeader(http.Header{"authorization": []string{"Bearer raw"}})
+	assertEqual(t, "raw", client.BearerToken())
+	client.AsAnonymous()
+	assertEqual(t, 0, len(client.headers))
 }
 
 func TestWithBaseURL(t *testing.T) {

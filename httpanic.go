@@ -200,7 +200,7 @@ func (c *Client) WithHeader(headers http.Header) *Client {
 	// dont simply assign c.headers to headers in case they may
 	// have already called one of the other methods that sets headers
 	for k, v := range headers {
-		c.headers[k] = v
+		c.headers[http.CanonicalHeaderKey(k)] = v
 	}
 	return c
 }
